@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To my love</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@400;600&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffeef2 0%, #fff5f7 100%);
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- ROMANTIC HEART DRAWING PRELOADER --- */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fffcfc;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            /* Stays completely on top of everything */
+            transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.8s;
+        }
+
+        #preloader.fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .svg-heart-drawing {
+            width: 180px;
+            height: 180px;
+        }
+
+        /* The signature drawing stroke line effect */
+        .drawing-heart-path {
+            stroke: #d65a7f;
+            stroke-width: 3;
+            stroke-linecap: round;
+            fill: none;
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawHeart 2.5s ease-in-out forwards;
+        }
+
+        @keyframes drawHeart {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        .loading-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #d65a7f;
+            margin-top: 20px;
+            opacity: 0;
+            animation: fadeInText 2s ease-in-out 0.5s forwards;
+            letter-spacing: 1px;
+        }
+
+        @keyframes fadeInText {
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* --- ROMANTIC BACKGROUND ANIMATIONS --- */
+        .bg-animation-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            background: #ffb3c1;
+            border-radius: 50%;
+            animation: twinkle 3s infinite ease-in-out;
+            opacity: 0;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+
+            50% {
+                opacity: 0.6;
+                transform: scale(1.2);
+            }
+        }
+
+        .bg-heart {
+            position: absolute;
+            font-size: 1.2rem;
+            color: #d65a7f;
+            opacity: 0.15;
+            animation: floatHeart 5s infinite ease-in-out;
+        }
+
+        @keyframes floatHeart {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(1) rotate(0deg);
+                opacity: 0.15;
+            }
+
+            50% {
+                transform: translateY(-20px) scale(1.2) rotate(15deg);
+                opacity: 0.3;
+            }
+        }
+
+        .couple-cats {
+            position: fixed;
+            bottom: -5px;
+            right: 4%;
+            width: 140px;
+            height: 140px;
+            opacity: 0.25;
+            z-index: 1;
+            pointer-events: none;
+            display: block;
+        }
+
+        /* --- SCROLL REVEALS --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.2s cubic-bezier(0.215, 0.61, 0.355, 1),
+                transform 1.2s cubic-bezier(0.215, 0.61, 0.355, 1);
+            will-change: transform, opacity;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-50px) translateY(20px) rotate(-3deg);
+            transition: all 1.4s cubic-bezier(0.215, 0.61, 0.355, 1);
+            will-change: transform, opacity;
+        }
+
+        .reveal-left.active {
+            opacity: 1;
+            transform: translateX(0) translateY(0) rotate(0deg);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(50px) translateY(20px) rotate(3deg);
+            transition: all 1.4s cubic-bezier(0.215, 0.61, 0.355, 1);
+            will-change: transform, opacity;
+        }
+
+        .reveal-right.active {
+            opacity: 1;
+            transform: translateX(0) translateY(0) rotate(0deg);
+        }
+
+        .delay-1 {
+            transition-delay: 0.15s;
+        }
+
+        /* --- STRUCTURING --- */
+        .story-section,
+        .gallery-section,
+        .beating-heart-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .center-text-box,
+        .gallery-center-text,
+        .postcard-side {
+            text-align: center;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Dancing Script', cursive;
+            color: #d65a7f;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 3.8rem;
+        }
+
+        h2 {
+            font-size: 3.5rem;
+        }
+
+        h3 {
+            font-size: 3.5rem;
+        }
+
+        h4 {
+            font-size: 2.8rem;
+        }
+
+        p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #6b5b60;
+            margin-bottom: 25px;
+        }
+
+        .heart-divider {
+            color: #ff8da1;
+            font-size: 1.5rem;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .heart-divider::before,
+        .heart-divider::after {
+            content: "";
+            height: 1px;
+            width: 60px;
+            background: linear-gradient(to right, transparent, #ffb3c1, transparent);
+            display: inline-block;
+        }
+
+        .scroll-btn {
+            background: #ffb3c1;
+            color: white;
+            border: none;
+            padding: 12px 26px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 10px rgba(255, 179, 193, 0.4);
+        }
+
+        .scroll-btn:hover {
+            background: #d65a7f;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 18px rgba(214, 90, 127, 0.3);
+        }
+
+        /* --- SECTION 1 --- */
+        .scrapbook-container {
+            width: 100%;
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: 1fr;
+            align-items: center;
+            gap: 40px;
+        }
+
+        @media (min-width: 900px) {
+            .scrapbook-container {
+                grid-template-columns: 320px 1fr 320px;
+                gap: 20px;
+            }
+        }
+
+        .photo-cluster {
+            position: relative;
+            height: 450px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .polaroid {
+            background: #ffffff;
+            padding: 12px 12px 24px 12px;
+            box-shadow: 0 8px 20px rgba(225, 160, 175, 0.3);
+            border-radius: 4px;
+            width: 240px;
+            position: absolute;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+
+        .left-cluster .pic-1 {
+            transform: rotate(-12deg) translate(-15px, -30px);
+            z-index: 2;
+        }
+
+        .left-cluster .pic-2 {
+            transform: rotate(8deg) translate(15px, 40px);
+            z-index: 1;
+        }
+
+        .right-cluster .pic-3 {
+            transform: rotate(-8deg) translate(-15px, 20px);
+            z-index: 1;
+        }
+
+        .right-cluster .pic-4 {
+            transform: rotate(12deg) translate(20px, -40px);
+            z-index: 2;
+        }
+
+        .polaroid:hover {
+            z-index: 10 !important;
+            box-shadow: 0 15px 30px rgba(214, 110, 131, 0.4);
+        }
+
+        .left-cluster .pic-1:hover {
+            transform: rotate(-5deg) scale(1.05) translateY(-35px);
+        }
+
+        .left-cluster .pic-2:hover {
+            transform: rotate(3deg) scale(1.05) translateY(45px);
+        }
+
+        .right-cluster .pic-3:hover {
+            transform: rotate(-3deg) scale(1.05) translateY(25px);
+        }
+
+        .right-cluster .pic-4:hover {
+            transform: rotate(5deg) scale(1.05) translateY(-45px);
+        }
+
+        /* --- SECTION 2 --- */
+        .gallery-container {
+            width: 100%;
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: 1fr;
+            align-items: center;
+            gap: 60px;
+        }
+
+        @media (min-width: 1000px) {
+            .gallery-container {
+                grid-template-columns: 280px 1fr 280px;
+                gap: 40px;
+            }
+        }
+
+        .gallery-side {
+            display: flex;
+            flex-direction: column;
+            gap: 100px;
+            align-items: center;
+        }
+
+        .polaroid-pair {
+            position: relative;
+            height: 280px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .grid-polaroid {
+            background: white;
+            padding: 10px 10px 38px 10px;
+            border: 1px solid #e2ded8;
+            outline: 4px solid #ffffff;
+            width: 190px;
+            box-shadow: 4px 8px 18px rgba(115, 85, 90, 0.12);
+            position: absolute;
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.3s ease, z-index 0.1s;
+            cursor: pointer;
+        }
+
+        .grid-polaroid img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border: 1px solid #d4cfc7;
+            display: block;
+        }
+
+        .pair-under {
+            transform: rotate(-14deg) translate(-15px, -10px);
+            z-index: 1;
+        }
+
+        .pair-over {
+            transform: rotate(13deg) translate(20px, 15px);
+            z-index: 2;
+        }
+
+        .grid-polaroid:hover {
+            z-index: 5;
+            box-shadow: 8px 15px 25px rgba(214, 110, 131, 0.3);
+            transform: scale(1.1) rotate(0deg);
+        }
+
+        /* --- SECTION 3 --- */
+        .heart-section-container {
+            width: 100%;
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: 1fr;
+            align-items: center;
+            gap: 40px;
+        }
+
+        @media (min-width: 950px) {
+            .heart-section-container {
+                grid-template-columns: 260px 1fr 260px;
+                gap: 30px;
+            }
+        }
+
+        .single-photo-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .single-polaroid {
+            background: white;
+            padding: 14px 14px 30px 14px;
+            box-shadow: 0 10px 25px rgba(225, 160, 175, 0.3);
+            border-radius: 4px;
+            width: 230px;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .single-polaroid img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+
+        .left-photo .single-polaroid {
+            transform: rotate(-7deg);
+        }
+
+        .right-photo .single-polaroid {
+            transform: rotate(8deg);
+        }
+
+        .single-polaroid:hover {
+            transform: scale(1.06) rotate(0deg);
+            box-shadow: 0 15px 35px rgba(214, 110, 131, 0.4);
+        }
+
+        /* --- POSTCARD DETAILS --- */
+        .postcard-wrapper {
+            perspective: 1200px;
+            width: 100%;
+            max-width: 550px;
+            min-height: 400px;
+            margin: 0 auto;
+            cursor: pointer;
+            display: grid;
+        }
+
+        .postcard-card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 12px 30px rgba(115, 85, 90, 0.15);
+            border-radius: 12px;
+            display: grid;
+        }
+
+        .postcard-card.is-flipped {
+            transform: rotateY(180deg);
+        }
+
+        .postcard-side {
+            grid-area: 1 / 1 / 2 / 2;
+            backface-visibility: hidden;
+            background: #fffcf9;
+            border: 8px double #ffccd5;
+            border-radius: 12px;
+            padding: 35px 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .postcard-back {
+            transform: rotateY(180deg);
+            background: #fffcf7;
+            background-image: radial-gradient(#f0e4e6 1px, transparent 1px);
+            background-size: 16px 16px;
+            padding: 30px 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .postcard-split {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            gap: 20px;
+        }
+
+        .postcard-message {
+            flex: 1.2;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            border-right: 1px dashed #e0d5d7;
+            padding-right: 15px;
+            overflow-y: auto;
+            max-height: 380px;
+        }
+
+        .postcard-message p {
+            font-size: 1.05rem;
+            margin-bottom: 12px;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        .postcard-address-side {
+            flex: 0.8;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding-left: 5px;
+            position: relative;
+        }
+
+        .postcard-stamp {
+            align-self: flex-end;
+            width: 55px;
+            height: 55px;
+            border: 2px dashed #ff8da1;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            background: #fff0f2;
+            transform: rotate(5deg);
+            margin-bottom: 20px;
+        }
+
+        .address-lines {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        .address-line {
+            height: 2px;
+            background-color: #e8dcde;
+            width: 100%;
+        }
+
+        .click-hint {
+            font-size: 0.85rem;
+            color: #b3a2a6;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        /* --- FEATURED MAIN HEARTBEAT --- */
+        .heart-box {
+            margin: 15px auto;
+            position: relative;
+            width: 50px;
+            height: 50px;
+            animation: beat 1.2s infinite cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .heart-box::before,
+        .heart-box::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 28px;
+            height: 45px;
+            background: #d65a7f;
+            border-radius: 30px 30px 0 0;
+        }
+
+        .heart-box::before {
+            left: 28px;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+
+        .heart-box::after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+
+        @keyframes beat {
+            0% {
+                transform: scale(1);
+            }
+
+            25% {
+                transform: scale(1.18);
+            }
+
+            40% {
+                transform: scale(1.03);
+            }
+
+            60% {
+                transform: scale(1.23);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .postcard-wrapper {
+                min-height: 480px;
+            }
+
+            .postcard-split {
+                flex-direction: column;
+            }
+
+            .postcard-message {
+                border-right: none;
+                border-bottom: 1px dashed #e0d5d7;
+                padding-right: 0;
+                padding-bottom: 15px;
+                max-height: 260px;
+            }
+
+            .postcard-address-side {
+                flex-direction: row;
+                align-items: center;
+                padding-top: 10px;
+            }
+
+            .postcard-stamp {
+                margin-bottom: 0;
+                width: 45px;
+                height: 45px;
+                font-size: 1.3rem;
+            }
+
+            .address-lines {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="preloader">
+        <svg class="svg-heart-drawing" viewBox="0 0 100 100">
+            <path class="drawing-heart-path" d="M 50,30 
+                     C 60,10 90,10 90,40 
+                     C 90,65 70,80 50,92 
+                     C 30,80 10,65 10,40 
+                     C 10,10 40,10 50,30 Z" />
+        </svg>
+    </div>
+
+    <div class="bg-animation-container">
+        <div id="stars-layer"></div>
+        <div id="hearts-layer"></div>
+    </div>
+
+    <svg class="couple-cats" viewBox="0 0 100 100">
+        <path d="M 100,80 C 70,80 50,75 30,85 C 20,89 10,85 0,90" fill="none" stroke="#6b5b60" stroke-width="3"
+            stroke-linecap="round" />
+        <path d="M 55,77 C 45,82 40,88 38,95" fill="none" stroke="#6b5b60" stroke-width="2" stroke-linecap="round" />
+        <path d="M 38,79 C 36,70 38,62 42,57 C 44,55 47,55 48,58 C 49,62 47,70 46,79 Z" fill="#6b5b60" />
+        <circle cx="43" cy="52" r="6" fill="#6b5b60" />
+        <polygon points="38,48 41,51 39,54" fill="#6b5b60" />
+        <polygon points="44,47 45,51 47,49" fill="#6b5b60" />
+        <path d="M 44,78 C 45,84 52,86 54,80 C 55,75 49,76 46,74" fill="none" stroke="#6b5b60" stroke-width="1.5"
+            stroke-linecap="round" />
+        <path d="M 50,81 C 49,71 52,61 57,56 C 59,54 62,54 63,57 C 64,61 61,71 59,81 Z" fill="#524448" />
+        <circle cx="58" cy="50" r="6.5" fill="#524448" />
+        <polygon points="53,46 56,49 55,52" fill="#524448" />
+        <polygon points="59,45 61,49 63,47" fill="#524448" />
+        <path d="M 57,80 C 60,88 68,85 66,78 C 64,72 58,76 56,73" fill="none" stroke="#524448" stroke-width="1.8"
+            stroke-linecap="round" />
+        <path
+            d="M 49,41 C 49,41 47,38 45,38 C 43,38 42,40 42,42 C 42,45 49,48 49,48 C 49,48 56,45 56,42 C 56,40 55,38 53,38 C 51,38 49,41 49,41 Z"
+            fill="#ff8da1" opacity="0.8" />
+    </svg>
+
+    <section class="story-section">
+        <div class="scrapbook-container">
+
+            <div class="photo-cluster left-cluster reveal-left">
+                <div class="polaroid pic-1">
+                    <img src="pic1.jpg" alt="Sweet kiss">
+                </div>
+                <div class="polaroid pic-2">
+                    <img src="pic2.jpg" alt="Together">
+                </div>
+            </div>
+
+            <div class="center-text-box reveal delay-1">
+                <h1>our first anniversary</h1>
+                <div class="heart-divider">✨💝</div>
+                <p>HAPPY ANNIVERSARY, MAHAL! to my beautiful and preitiest Girlfriend💝, Thank you for being my life. I
+                    love you so much. Thank you for making my life colorful, and thank you so much for loving me and
+                    always being there with me. You make my life so much happier. Mahal, youre so much
+                    important to me. My love for you is just like the stars in the galaxy you can't count them, and they
+                    shine bright in the dark. Just like the stars, my love for you is endless, so wonderful and amazing.
+                    Even when darkness surrounds you, I will always choose you. Always remember that im yours and it
+                    always be. You're the greatest gift that
+                    God has ever given me.
+                </p>
+                <p>My love, I'm really sorry for what I did to you, and sorry for the things I did wrong. You matter so
+                    much to me, and I love you. You deserve all the happiness and peace in this world. I will make our
+                    future better and the future that you deserve . Please always take care of yourself and stay strong.
+                    I know you are facing so many struggles right now—be strong, and I know how smart you are. Always
+                    remember that you have me and you always matter to me. I'm here for your success and will always
+                    support you. We will encounter so many struggles and challenges in the future, but I am here. Im Man
+                    that will always choose you, a Man understand you, and stay with you. No matter what happens, I'm
+                    never gonna leave you. I LOVE YOU SO MUCH, MY LOVE!</p>
+            </div>
+
+            <div class="photo-cluster right-cluster reveal-right">
+                <div class="polaroid pic-3">
+                    <img src="pic4.jpg" alt="Leaning together">
+                </div>
+                <div class="polaroid pic-4">
+                    <img src="pic3.jpg" alt="Beautiful kiss">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="gallery-section" id="more-memories">
+        <div class="gallery-container">
+
+            <div class="gallery-side reveal-left">
+                <div class="polaroid-pair">
+                    <div class="grid-polaroid pair-under">
+                        <img src="pic10.jpg" alt="Memory 1">
+                    </div>
+                    <div class="grid-polaroid pair-over">
+                        <img src="pic15.jpg" alt="Memory 2">
+                    </div>
+                </div>
+                <div class="polaroid-pair">
+                    <div class="grid-polaroid pair-under">
+                        <img src="pic5.jpg" alt="Memory 3">
+                    </div>
+                    <div class="grid-polaroid pair-over">
+                        <img src="pic21.jpg" alt="Memory 4">
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-center-text reveal delay-1">
+                <h2>My love</h2>
+                <div class="heart-divider">🔒💞</div>
+                <p>Through every hardship and the heaviest days,
+                    I choose to stay and walk through the maze.
+                    You are the one who truly matters to me,
+                    Far greater than any storm out at sea.
+                </p>
+                <p>I know I caused you deep sorrow and pain,
+                    A heavy regret that will always remain.
+                    But hear me, my love, as I promise anew:
+                    You are worth every bit of the love given to you.</p>
+                <p>You are not just a woman, ordinary and plain,
+                    You’re a treasure to cherish through sunshine and rain.
+                    I stand here before you, a man who has grown,
+                    Ready to face the tomorrow unknown.
+                </p>
+
+                <p>Whatever may happen, I’ll be by your side,
+                    To cheer for your dreams with unwavering pride.
+                    I’ll hold you and love you, completely and true,
+                    For there is no world if I don't have you.</p>
+
+
+            </div>
+
+            <div class="gallery-side reveal-right">
+                <div class="polaroid-pair">
+                    <div class="grid-polaroid pair-under">
+                        <img src="pic14.jpg" alt="Memory 5">
+                    </div>
+                    <div class="grid-polaroid pair-over">
+                        <img src="pic11.jpg" alt="Memory 6">
+                    </div>
+                </div>
+                <div class="polaroid-pair">
+                    <div class="grid-polaroid pair-under">
+                        <img src="pic20.jpg" alt="Memory 7">
+                    </div>
+                    <div class="grid-polaroid pair-over">
+                        <img src="pic19.jpg" alt="Memory 8">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="beating-heart-section" id="heart-chapter">
+        <div class="heart-section-container">
+
+            <div class="single-photo-box left-photo reveal-left">
+                <div class="single-polaroid">
+                    <img src="pic22.jpg" alt="Left feature memory">
+                </div>
+            </div>
+
+            <div class="postcard-wrapper reveal delay-1" onclick="flipPostcard()">
+                <div class="postcard-card" id="myPostcard">
+
+                    <div class="postcard-side postcard-front">
+                        <h3></h3>
+                        <div class="heart-box"></div>
+                        <p></p>
+                        <span class="click-hint">( Click to open )</span>
+                    </div>
+
+                    <div class="postcard-side postcard-back">
+                        <div class="postcard-split">
+                            <div class="postcard-message">
+                                <h4>To My Favorite...</h4>
+                                <p>Sa 'yo lang ititibok itong sabik na puso,
+                                    Ang tanging kaligayang hindi maglalaho.
+                                    Sa 'yo lang iaalay ang tapat na pag-ibig,
+                                    At tanging sa piling mo iikot ang daigdig.</p>
+                                <p>Sa gitna ng dusa, ng dilaat at lungkot,
+                                    Sa 'yo lang tatanawin ang mundong may kurot.
+                                    Ibibigay ang bukas na puno ng pag-asa,
+                                    Dahil sa 'yo lang ako, ngayon at kasama ka.</p>
+
+                                <p
+                                    style="font-family:'Dancing Script', cursive; font-size:1.5rem; color:#d65a7f; margin-top: auto; padding-top: 10px;">
+                                    Forever yours ❤️</p>
+                            </div>
+
+                            <div class="postcard-address-side">
+                                <div class="postcard-stamp">💖</div>
+                                <div class="address-lines">
+                                    <div class="address-line"></div>
+                                    <div class="address-line"></div>
+                                    <div class="address-line"></div>
+                                </div>
+                                <span class="click-hint" style="text-align: center; width: 100%;">( Close )</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="single-photo-box right-photo reveal-right">
+                <div class="single-polaroid">
+                    <img src="pic23.jpg" alt="Right feature memory">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+        function flipPostcard() {
+            const postcard = document.getElementById('myPostcard');
+            postcard.classList.toggle('is-flipped');
+        }
+
+        window.addEventListener("load", function () {
+            // Give the drawing stroke time to finish cleanly before fading out loader
+            setTimeout(() => {
+                const preloader = document.getElementById('preloader');
+                preloader.classList.add('fade-out');
+
+                // Initialize the entrance scroll animations right after load completes
+                initScrollObserver();
+            }, 3000);
+        });
+
+        document.addEventListener("DOMContentLoaded", function () {
+            // --- INJECT BACKGROUND STARS & HEARTS ---
+            const starsContainer = document.getElementById('stars-layer');
+            const heartsContainer = document.getElementById('hearts-layer');
+
+            for (let i = 0; i < 45; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = star.style.height = (Math.random() * 3 + 2) + 'px';
+                star.style.top = (Math.random() * 100) + 'vh';
+                star.style.left = (Math.random() * 100) + 'vw';
+                star.style.animationDelay = (Math.random() * 3) + 's';
+                starsContainer.appendChild(star);
+            }
+
+            for (let i = 0; i < 12; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'bg-heart';
+                heart.innerHTML = Math.random() > 0.5 ? '💖' : '❤️';
+                heart.style.top = (Math.random() * 90) + 'vh';
+                heart.style.left = (Math.random() * 95) + 'vw';
+                heart.style.animationDelay = (Math.random() * 4) + 's';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                heartsContainer.appendChild(heart);
+            }
+        });
+
+        // --- INTERSECTION REVEAL OBSERVER ---
+        function initScrollObserver() {
+            const itemsToReveal = document.querySelectorAll(".reveal, .reveal-left, .reveal-right");
+            const observerOptions = { root: null, threshold: 0.12, rootMargin: "0px 0px -40px 0px" };
+
+            const scrollObserver = new IntersectionObserver(function (entries, observer) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("active");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            itemsToReveal.forEach(item => scrollObserver.observe(item));
+        }
+    </script>
+
+</body>
+
+</html>
